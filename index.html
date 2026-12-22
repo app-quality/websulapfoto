@@ -60,8 +60,8 @@
     .ba-before {
       position: absolute;
       inset: 0;
-      width: 50%;
-      overflow: hidden;
+      background: #0f172a;
+      clip-path: inset(0 50% 0 0);
     }
     .ba-divider {
       position: absolute;
@@ -319,34 +319,18 @@
       </div>
 
       <!-- Slider Container -->
-      <div class="max-w-2xl mx-auto">
-        <div id="ba-slider" class="ba-container rounded-3xl border border-slate-200 shadow-md aspect-[16/10] bg-slate-900 cursor-ew-resize">
-          <!-- AFTER LAYER (Full Width) -->
+      <div class="max-w-3xl mx-auto">
+        <div id="ba-slider" class="ba-container mx-auto w-full rounded-2xl sm:rounded-3xl border border-slate-200 shadow-md aspect-[16/10] bg-slate-900 cursor-ew-resize">
+          <!-- AFTER LAYER -->
           <div id="ba-after-layer" class="relative w-full h-full">
-            <img id="ba-after-img" src="https://placehold.co/800x500/3730a3/ffffff?text=AFTER+(Ganti+Foto+Hasil+AI)" alt="Hasil AI Sulap Foto" class="w-full h-full object-cover pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
-            <div class="absolute top-4 right-4 sm:top-5 sm:right-5 pointer-events-none">
-              <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold shadow">AFTER (Hasil AI)</span>
-            </div>
-            <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 max-w-[240px] sm:max-w-xs text-right text-white pointer-events-none">
-              <p id="ba-after-title" class="font-extrabold text-base sm:text-xl drop-shadow">Lighting Studio & Props Profesional</p>
-              <p id="ba-after-desc" class="text-xs sm:text-sm text-slate-200 mt-1 drop-shadow">Siap dipasang untuk katalog marketplace, Meta Ads, maupun feed Instagram.</p>
-            </div>
+            <img id="ba-after-img" src="https://placehold.co/800x500/3730a3/ffffff?text=AFTER+(Ganti+Foto+Hasil+AI)" alt="Hasil AI Sulap Foto" class="w-full h-full object-contain pointer-events-none" />
+            <span class="absolute top-2 right-2 sm:top-4 sm:right-4 px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold shadow pointer-events-none">AFTER (Hasil AI)</span>
           </div>
 
-          <!-- BEFORE LAYER (Clipped by width %) -->
+          <!-- BEFORE LAYER (dipotong dengan clip-path) -->
           <div id="ba-before-layer" class="ba-before">
-            <div id="ba-before-inner" class="relative w-[672px] max-w-none h-full">
-              <img id="ba-before-img" src="https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+(Ganti+Foto+HP)" alt="Foto Awal Sebelum Edit" class="w-full h-full object-cover pointer-events-none" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
-              <div class="absolute top-4 left-4 sm:top-5 sm:left-5 pointer-events-none">
-                <span class="px-3 py-1 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">BEFORE (Foto HP)</span>
-              </div>
-              <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 max-w-[240px] sm:max-w-xs text-white pointer-events-none">
-                <p id="ba-before-title" class="font-extrabold text-base sm:text-xl drop-shadow">Foto Mentah Pencahayaan Seadanya</p>
-                <p id="ba-before-desc" class="text-xs sm:text-sm text-slate-200 mt-1 drop-shadow">Latar berantakan, bayangan keras, dan kurang meyakinkan calon pembeli.</p>
-              </div>
-            </div>
+            <img id="ba-before-img" src="https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+(Ganti+Foto+HP)" alt="Foto Awal Sebelum Edit" class="w-full h-full object-contain pointer-events-none" />
+            <span class="absolute top-2 left-2 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow pointer-events-none">BEFORE (Foto HP)</span>
           </div>
 
           <!-- Divider & Handle -->
@@ -355,6 +339,16 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
             </svg>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <p id="ba-before-title" class="font-bold text-sm sm:text-base text-slate-900">Foto Mentah Pencahayaan Seadanya</p>
+            <p id="ba-before-desc" class="text-xs sm:text-sm text-slate-600 mt-1">Latar berantakan, bayangan keras, dan kurang meyakinkan calon pembeli.</p>
+          </div>
+          <div class="text-right">
+            <p id="ba-after-title" class="font-bold text-sm sm:text-base text-slate-900">Lighting Studio & Props Profesional</p>
+            <p id="ba-after-desc" class="text-xs sm:text-sm text-slate-600 mt-1">Siap dipasang untuk katalog marketplace, Meta Ads, maupun feed Instagram.</p>
           </div>
         </div>
       </div>
@@ -655,21 +649,23 @@
     (function initBeforeAfterSlider() {
       const slider = document.getElementById("ba-slider");
       const beforeLayer = document.getElementById("ba-before-layer");
-      const beforeInner = document.getElementById("ba-before-inner");
       const divider = document.getElementById("ba-divider");
       const handle = document.getElementById("ba-handle");
       if (!slider || !beforeLayer) return;
 
       let isDragging = false;
 
-      // Pastikan lebar gambar layer Before selalu sama persis dengan container agar tidak gepeng di layar HP
-      function syncBeforeWidth() {
-        if (beforeInner) {
-          beforeInner.style.width = `${slider.offsetWidth}px`;
-        }
+      // Ukuran slider mengikuti rasio asli foto AFTER, tinggi maksimal 70% layar
+      const afterImg = document.getElementById("ba-after-img");
+      function fitSlider() {
+        if (!afterImg.naturalWidth) return;
+        const ratio = afterImg.naturalWidth / afterImg.naturalHeight;
+        slider.style.aspectRatio = ratio;
+        slider.style.maxWidth = `${Math.round(Math.max(window.innerHeight * 0.7, 360) * ratio)}px`;
       }
-      syncBeforeWidth();
-      window.addEventListener("resize", syncBeforeWidth);
+      afterImg.addEventListener("load", fitSlider);
+      window.addEventListener("resize", fitSlider);
+      fitSlider();
 
       function updatePosition(clientX) {
         const rect = slider.getBoundingClientRect();
@@ -677,7 +673,7 @@
         offsetX = Math.max(0, Math.min(offsetX, rect.width));
         const percent = (offsetX / rect.width) * 100;
 
-        beforeLayer.style.width = `${percent}%`;
+        beforeLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
         divider.style.left = `${percent}%`;
         handle.style.left = `${percent}%`;
       }
@@ -714,6 +710,7 @@
           document.getElementById("ba-after-desc").textContent = data.afterDesc;
         });
       });
+      document.querySelector('.ba-preset-btn[data-preset="produk"]').click();
     })();
 
     // 6. KONEKSI OPSIONAL KE GOOGLE APPS SCRIPT (GET CONFIG & LOG CTA CLICK)
