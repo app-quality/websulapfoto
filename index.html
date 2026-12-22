@@ -101,7 +101,7 @@
       // Ganti dengan URL checkout Scalev milik Anda
       checkoutUrl: "https://klikcerdas.id/p/sulap-foto-pro-by-ichsanlabs?ref=KASAHADIGITALWWS49",
       // Opsional: Tempel URL Web App Google Apps Script setelah deploy Code.gs
-      // Biarkan kosong ("") jika belum dihubungkan ke GAS
+      // Biarkan kosong ("https://script.google.com/macros/s/AKfycbwpdjn9xji2fdeOn_aqPqSzzyWF7in4tT0VGfr2gHtg4Y0waylov3qAVitYTp2JRg32cg/exec") jika belum dihubungkan ke GAS
       gasEndpoint: "",
       productName: "Sulap Foto Pro",
       priceLabel: "Rp97.000",
@@ -320,27 +320,31 @@
 
       <!-- Slider Container -->
       <div class="max-w-2xl mx-auto">
-        <div id="ba-slider" class="ba-container rounded-3xl border border-slate-200 shadow-md aspect-[16/10] bg-slate-100 cursor-ew-resize">
+        <div id="ba-slider" class="ba-container rounded-3xl border border-slate-200 shadow-md aspect-[16/10] bg-slate-900 cursor-ew-resize">
           <!-- AFTER LAYER (Full Width) -->
-          <div id="ba-after-layer" class="w-full h-full flex flex-col justify-between p-5 sm:p-7 bg-gradient-to-br from-indigo-600 via-brand-700 to-slate-900 text-white">
-            <div class="flex justify-end">
+          <div id="ba-after-layer" class="relative w-full h-full">
+            <img id="ba-after-img" src="https://placehold.co/800x500/3730a3/ffffff?text=AFTER+(Ganti+Foto+Hasil+AI)" alt="Hasil AI Sulap Foto" class="w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+            <div class="absolute top-4 right-4 sm:top-5 sm:right-5 pointer-events-none">
               <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold shadow">AFTER (Hasil AI)</span>
             </div>
-            <div class="max-w-xs ml-auto text-right">
-              <p id="ba-after-title" class="font-extrabold text-lg sm:text-xl">Lighting Studio & Props Profesional</p>
-              <p id="ba-after-desc" class="text-xs sm:text-sm text-indigo-100 mt-1">Siap dipasang untuk katalog marketplace, Meta Ads, maupun feed Instagram.</p>
+            <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 max-w-[240px] sm:max-w-xs text-right text-white pointer-events-none">
+              <p id="ba-after-title" class="font-extrabold text-base sm:text-xl drop-shadow">Lighting Studio & Props Profesional</p>
+              <p id="ba-after-desc" class="text-xs sm:text-sm text-slate-200 mt-1 drop-shadow">Siap dipasang untuk katalog marketplace, Meta Ads, maupun feed Instagram.</p>
             </div>
           </div>
 
           <!-- BEFORE LAYER (Clipped by width %) -->
-          <div id="ba-before-layer" class="ba-before bg-gradient-to-br from-slate-300 via-slate-200 to-stone-300 text-slate-800">
-            <div class="w-[672px] max-w-none h-full flex flex-col justify-between p-5 sm:p-7">
-              <div>
-                <span class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold">BEFORE (Foto HP)</span>
+          <div id="ba-before-layer" class="ba-before">
+            <div id="ba-before-inner" class="relative w-[672px] max-w-none h-full">
+              <img id="ba-before-img" src="https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+(Ganti+Foto+HP)" alt="Foto Awal Sebelum Edit" class="w-full h-full object-cover pointer-events-none" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+              <div class="absolute top-4 left-4 sm:top-5 sm:left-5 pointer-events-none">
+                <span class="px-3 py-1 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow">BEFORE (Foto HP)</span>
               </div>
-              <div class="max-w-xs">
-                <p id="ba-before-title" class="font-extrabold text-lg sm:text-xl">Foto Mentah Pencahayaan Seadanya</p>
-                <p id="ba-before-desc" class="text-xs sm:text-sm text-slate-700 mt-1">Latar berantakan, bayangan keras, dan kurang meyakinkan calon pembeli.</p>
+              <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 max-w-[240px] sm:max-w-xs text-white pointer-events-none">
+                <p id="ba-before-title" class="font-extrabold text-base sm:text-xl drop-shadow">Foto Mentah Pencahayaan Seadanya</p>
+                <p id="ba-before-desc" class="text-xs sm:text-sm text-slate-200 mt-1 drop-shadow">Latar berantakan, bayangan keras, dan kurang meyakinkan calon pembeli.</p>
               </div>
             </div>
           </div>
@@ -353,66 +357,41 @@
             </svg>
           </div>
         </div>
-        <p class="text-center text-xs text-slate-400 mt-2.5">
-          *Tips: Ganti layer Before & After di atas dengan tag &lt;img&gt; screenshot hasil asli Sulap Foto Anda.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- 4. FITUR TERORGANISIR (TABS KATEGORI AGAR TIDAK SCROLL FATIGUE) -->
-  <section id="fitur" class="py-12 sm:py-16 px-4">
+  <!-- 4. KATALOG FITUR TERKURASI (TABS) -->
+  <section id="fitur" class="py-12 sm:py-16 px-4 bg-slate-50">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Ekosistem Lengkap</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">30+ Fitur Terintegrasi</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-2">
-          Semua Fitur Dikelompokkan Sesuai Kebutuhan
+          Semua Kebutuhan Visual dalam Satu Tempat
         </h2>
-        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
-          Tidak perlu bingung. Pilih kategori di bawah untuk melihat fitur yang termasuk dalam paket.
+        <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+          Pilih kategori di bawah untuk melihat fitur yang tersedia pada paket Pro maupun opsi ekspansi VIP.
         </p>
       </div>
 
-      <!-- Tab Navigation -->
-      <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2 pb-3 mb-6" role="tablist">
+      <!-- Tab Buttons -->
+      <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
         <button type="button" data-tab="jualan" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition">
-          🛍️ Jualan & Produk
+          🛍️ Jualan & Katalog
         </button>
         <button type="button" data-tab="edit" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
-          🪄 Edit & Restorasi
+          ✨ Edit & Restorasi
         </button>
         <button type="button" data-tab="jasa" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
-          📸 Jasa Foto & Kreasi
+          📸 Jasa Foto & Ruangan
         </button>
         <button type="button" data-tab="vip" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
-          ⭐ Ekspansi & VIP
+          👑 Ekspansi VIP
         </button>
       </div>
 
-      <!-- Grid Konten Fitur (Di-render via JS dari data terstruktur / GAS) -->
-      <div id="feature-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Diisi otomatis oleh JavaScript -->
-      </div>
-
-      <!-- Roadmap Evolusi Ringkas -->
-      <div class="mt-10 bg-white rounded-3xl p-6 border border-slate-200">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold text-brand-600 uppercase">Perkembangan Produk</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">
-              Dari 5 Fitur Awal → Berkembang ke 30+ Fitur
-            </h3>
-            <p class="text-sm text-slate-600 mt-1">
-              Fitur terus dikembangkan secara bertahap tanpa mengubah skema sekali bayar untuk fitur paket Anda.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 text-xs font-bold">
-            <span class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600">V1: 5 Fitur</span>
-            <span class="text-slate-400">→</span>
-            <span class="px-3 py-2 rounded-xl bg-brand-50 text-brand-700 border border-brand-200">Sekarang: 30+ Fitur</span>
-          </div>
-        </div>
-      </div>
+      <!-- Feature Grid -->
+      <div id="feature-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
@@ -602,28 +581,31 @@
       ]
     };
 
-    // 2. DATA PRESET BEFORE-AFTER SLIDER
+    // 2. DATA PRESET BEFORE-AFTER SLIDER (Ganti beforeImg & afterImg dengan path/URL foto Anda)
     const BA_PRESETS = {
       produk: {
+        beforeImg: "https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+Produk",
+        afterImg: "https://placehold.co/800x500/3730a3/ffffff?text=AFTER+Produk+Studio",
         beforeTitle: "Foto Produk di Meja Seadanya",
         beforeDesc: "Pencahayaan kurang merata dan latar belakang mengganggu fokus.",
         afterTitle: "Photoshoot Studio Komersial",
-        afterDesc: "Komposisi pencahayaan, bayangan, dan latar estetik siap untuk katalog.",
-        afterBg: "from-indigo-600 via-brand-700 to-slate-900"
+        afterDesc: "Komposisi pencahayaan, bayangan, dan latar estetik siap untuk katalog."
       },
       restorasi: {
+        beforeImg: "https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+Foto+Lawas",
+        afterImg: "https://placehold.co/800x500/047857/ffffff?text=AFTER+Restorasi+HD",
         beforeTitle: "Foto Lawas Pudar & Berbintik",
         beforeDesc: "Detail wajah kabur dan warna memudar termakan usia.",
         afterTitle: "Restorasi Tajam & Bersih",
-        afterDesc: "Tekstur diperjelas dan pencahayaan direkonstruksi lebih modern.",
-        afterBg: "from-emerald-600 via-teal-700 to-slate-900"
+        afterDesc: "Tekstur diperjelas dan pencahayaan direkonstruksi lebih modern."
       },
       ruangan: {
+        beforeImg: "https://placehold.co/800x500/cbd5e1/1e293b?text=BEFORE+Ruangan",
+        afterImg: "https://placehold.co/800x500/b45309/ffffff?text=AFTER+Auto+Rapi",
         beforeTitle: "Ruangan Kosong / Berantakan",
         beforeDesc: "Sulit membayangkan penataan furnitur atau terlihat kurang rapi.",
         afterTitle: "Auto Rapi & Visual Interior",
-        afterDesc: "Penataan furnitur modern dan pencahayaan ruangan lebih nyaman dipandang.",
-        afterBg: "from-amber-600 via-orange-700 to-slate-900"
+        afterDesc: "Penataan furnitur modern dan pencahayaan ruangan lebih nyaman dipandang."
       }
     };
 
@@ -673,11 +655,21 @@
     (function initBeforeAfterSlider() {
       const slider = document.getElementById("ba-slider");
       const beforeLayer = document.getElementById("ba-before-layer");
+      const beforeInner = document.getElementById("ba-before-inner");
       const divider = document.getElementById("ba-divider");
       const handle = document.getElementById("ba-handle");
       if (!slider || !beforeLayer) return;
 
       let isDragging = false;
+
+      // Pastikan lebar gambar layer Before selalu sama persis dengan container agar tidak gepeng di layar HP
+      function syncBeforeWidth() {
+        if (beforeInner) {
+          beforeInner.style.width = `${slider.offsetWidth}px`;
+        }
+      }
+      syncBeforeWidth();
+      window.addEventListener("resize", syncBeforeWidth);
 
       function updatePosition(clientX) {
         const rect = slider.getBoundingClientRect();
@@ -714,13 +706,12 @@
           const data = BA_PRESETS[btn.dataset.preset];
           if (!data) return;
 
+          document.getElementById("ba-before-img").src = data.beforeImg;
+          document.getElementById("ba-after-img").src = data.afterImg;
           document.getElementById("ba-before-title").textContent = data.beforeTitle;
           document.getElementById("ba-before-desc").textContent = data.beforeDesc;
           document.getElementById("ba-after-title").textContent = data.afterTitle;
           document.getElementById("ba-after-desc").textContent = data.afterDesc;
-
-          const afterLayer = document.getElementById("ba-after-layer");
-          afterLayer.className = `w-full h-full flex flex-col justify-between p-5 sm:p-7 bg-gradient-to-br ${data.afterBg} text-white`;
         });
       });
     })();
