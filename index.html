@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sulap Foto — Ubah Foto HP Jadi Visual Profesional Tanpa Biaya Bulanan</title>
+  <meta name="description" content="Ubah foto produk, fashion, model, hingga foto lama jadi visual siap jual. Sekali bayar, tanpa biaya bulanan." />
+
+  <!-- Tailwind CSS via CDN untuk kemudahan deploy statis di GitHub Pages / Vercel -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            },
+            accent: {
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar untuk tab horizontal di mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Styling dasar untuk Before-After Slider */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-before {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased pb-24 md:pb-0">
+
+  <!-- =========================================================
+       KONFIGURASI UTAMA (Ubah URL Checkout Scalev & GAS di sini)
+       ========================================================= -->
+  <script>
+    const APP_CONFIG = {
+      // Ganti dengan URL checkout Scalev milik Anda
+      checkoutUrl: "https://app.scalev.com/pages/329085",
+      // Opsional: Tempel URL Web App Google Apps Script setelah deploy Code.gs
+      // Biarkan kosong ("") jika belum dihubungkan ke GAS
+      gasEndpoint: "",
+      productName: "Sulap Foto Pro",
+      priceLabel: "Rp97.000",
+      featureCountLabel: "30+ Fitur Aktif",
+      promoBadge: "Sekali Bayar • Tanpa Biaya Bulanan"
+    };
+  </script>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+    <span id="top-promo-badge" class="inline-flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Akses Sekali Bayar — Tanpa Tagihan Langganan Bulanan</span>
+    </span>
+  </div>
+
+  <!-- NAVBAR MINIMALIS -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-lg tracking-tight text-slate-900">
+        <span class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">SF</span>
+        <span>Sulap<span class="text-brand-600">Foto</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#masalah" class="hover:text-brand-600 transition">Kenapa Sulap Foto</a>
+        <a href="#preview" class="hover:text-brand-600 transition">Hasil Visual</a>
+        <a href="#fitur" class="hover:text-brand-600 transition">Daftar Fitur</a>
+        <a href="#paket" class="hover:text-brand-600 transition">Harga</a>
+        <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+      </nav>
+      <a href="#paket" class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+        Ambil Akses
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (ABOVE THE FOLD) -->
+  <section class="pt-8 pb-12 sm:pt-14 sm:pb-16 px-4 bg-gradient-to-b from-white to-slate-50">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      
+      <!-- Kolom Copywriting -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-semibold mb-4">
+          <span>✨ 30+ Tools Visual AI dalam 1 Dashboard</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.18] tracking-tight mb-4">
+          Ubah Foto HP Seadanya Jadi <span class="text-brand-600">Visual Profesional Siap Jual.</span>
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl mx-auto lg:mx-0">
+          Mulai dari <em>photoshoot</em> produk, foto model, banner promosi, desain ruang, hingga restorasi foto lawas. <strong class="text-slate-800">Sekali bayar, tanpa biaya bulanan.</strong>
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-6">
+          <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-[0.99]">
+            <span>Ambil Akses <span class="js-price-text">Rp97.000</span> Sekarang</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Lihat Semua Fitur
+          </a>
+        </div>
+
+        <!-- Micro Trust Points -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Tanpa langganan bulanan
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Ramah pemula (tinggal upload)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Bisa lewat HP & Laptop
+          </span>
+        </div>
+      </div>
+
+      <!-- Kolom Hero Mockup / Visual -->
+      <div class="lg:col-span-5">
+        <div class="bg-white p-3 rounded-3xl border border-slate-200 shadow-xl">
+          <!-- Ganti src gambar di bawah dengan aset Sulap-Foto-VIP-Mockup milik Anda -->
+          <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] flex flex-col justify-between p-5 text-white">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur">Sulap Foto Studio</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Pro Access</span>
+            </div>
+
+            <div class="my-auto text-center py-4">
+              <div class="inline-flex items-center gap-3 bg-white/10 border border-white/15 rounded-2xl p-3 mb-3">
+                <div class="text-left">
+                  <p class="text-[11px] text-slate-300">Input Foto HP</p>
+                  <p class="text-xs font-bold">Latar Polos / Meja</p>
+                </div>
+                <span class="text-amber-400 font-bold">→</span>
+                <div class="text-left">
+                  <p class="text-[11px] text-emerald-300">Output AI Studio</p>
+                  <p class="text-xs font-bold">Katalog & Iklan Siap Post</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">Ganti blok ini dengan gambar mockup utama Anda</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div class="bg-white/10 rounded-xl py-2 px-1">
+                <p class="font-bold text-white">Produk</p>
+                <p class="text-slate-300">Photoshoot</p>
+              </div>
+              <div class="bg-white/10 rounded-xl py-2 px-1">
+                <p class="font-bold text-white">Model AI</p>
+                <p class="text-slate-300">& Fashion</p>
+              </div>
+              <div class="bg-white/10 rounded-xl py-2 px-1">
+                <p class="font-bold text-white">Restorasi</p>
+                <p class="text-slate-300">& Interior</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. PAIN VS SOLUTION (KONTRAST BIAYA) -->
+  <section id="masalah" class="py-12 sm:py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+          Produksi Konten Visual Tidak Harus Menguras Kas
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Bandingkan alur lama dengan satu kali akses di Sulap Foto.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Cara Lama -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200">
+          <div class="inline-flex items-center gap-2 text-rose-600 font-bold text-sm mb-4">
+            <span class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-xs">✕</span>
+            <span>Cara Konvensional & Langganan</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-500 font-bold mt-0.5">•</span>
+              <span>Sewa fotografer, model, dan studio butuh biaya ratusan ribu hingga jutaan per sesi.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-500 font-bold mt-0.5">•</span>
+              <span>Aplikasi AI luar negeri menagih <strong>biaya langganan tiap bulan</strong>, tetap jalan meski jarang dipakai.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-500 font-bold mt-0.5">•</span>
+              <span>Harus buka banyak aplikasi terpisah untuk hapus background, edit objek, dan bikin banner.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Solusi Sulap Foto -->
+        <div class="bg-brand-900 text-white rounded-3xl p-6 border border-brand-700 shadow-lg">
+          <div class="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm mb-4">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs">✓</span>
+            <span>Dengan Sulap Foto Pro</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">•</span>
+              <span><strong>Sekali bayar Rp97.000</strong> — tidak ada tagihan otomatis bulanan.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">•</span>
+              <span><strong>30+ fitur dalam satu tempat:</strong> dari katalog produk, fashion, banner, hingga foto keluarga & interior.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">•</span>
+              <span>Tinggal unggah foto dari HP dan tulis instruksi singkat sesuai kebutuhan.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE BEFORE-AFTER SHOWCASE -->
+  <section id="preview" class="py-12 sm:py-16 px-4 bg-white border-y border-slate-200/80">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Simulasi Transformasi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-2">
+          Geser untuk Melihat Perbedaan Hasil
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Pilih contoh skenario di bawah, lalu geser pembatas pada gambar.
+        </p>
+      </div>
+
+      <!-- Tombol Pilih Skenario -->
+      <div class="flex flex-wrap justify-center gap-2 mb-6" id="ba-presets">
+        <button type="button" data-preset="produk" class="ba-preset-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition">
+          Photoshoot Produk
+        </button>
+        <button type="button" data-preset="restorasi" class="ba-preset-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          Perbaiki Foto Lawas
+        </button>
+        <button type="button" data-preset="ruangan" class="ba-preset-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          Auto Rapi & Interior
+        </button>
+      </div>
+
+      <!-- Slider Container -->
+      <div class="max-w-2xl mx-auto">
+        <div id="ba-slider" class="ba-container rounded-3xl border border-slate-200 shadow-md aspect-[16/10] bg-slate-100 cursor-ew-resize">
+          <!-- AFTER LAYER (Full Width) -->
+          <div id="ba-after-layer" class="w-full h-full flex flex-col justify-between p-5 sm:p-7 bg-gradient-to-br from-indigo-600 via-brand-700 to-slate-900 text-white">
+            <div class="flex justify-end">
+              <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold shadow">AFTER (Hasil AI)</span>
+            </div>
+            <div class="max-w-xs ml-auto text-right">
+              <p id="ba-after-title" class="font-extrabold text-lg sm:text-xl">Lighting Studio & Props Profesional</p>
+              <p id="ba-after-desc" class="text-xs sm:text-sm text-indigo-100 mt-1">Siap dipasang untuk katalog marketplace, Meta Ads, maupun feed Instagram.</p>
+            </div>
+          </div>
+
+          <!-- BEFORE LAYER (Clipped by width %) -->
+          <div id="ba-before-layer" class="ba-before bg-gradient-to-br from-slate-300 via-slate-200 to-stone-300 text-slate-800">
+            <div class="w-[672px] max-w-none h-full flex flex-col justify-between p-5 sm:p-7">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold">BEFORE (Foto HP)</span>
+              </div>
+              <div class="max-w-xs">
+                <p id="ba-before-title" class="font-extrabold text-lg sm:text-xl">Foto Mentah Pencahayaan Seadanya</p>
+                <p id="ba-before-desc" class="text-xs sm:text-sm text-slate-700 mt-1">Latar berantakan, bayangan keras, dan kurang meyakinkan calon pembeli.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider & Handle -->
+          <div id="ba-divider" class="ba-divider"></div>
+          <div id="ba-handle" class="ba-handle">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+            </svg>
+          </div>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-2.5">
+          *Tips: Ganti layer Before & After di atas dengan tag &lt;img&gt; screenshot hasil asli Sulap Foto Anda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FITUR TERORGANISIR (TABS KATEGORI AGAR TIDAK SCROLL FATIGUE) -->
+  <section id="fitur" class="py-12 sm:py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Ekosistem Lengkap</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-2">
+          Semua Fitur Dikelompokkan Sesuai Kebutuhan
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+          Tidak perlu bingung. Pilih kategori di bawah untuk melihat fitur yang termasuk dalam paket.
+        </p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="flex overflow-x-auto no-scrollbar justify-start sm:justify-center gap-2 pb-3 mb-6" role="tablist">
+        <button type="button" data-tab="jualan" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition">
+          🛍️ Jualan & Produk
+        </button>
+        <button type="button" data-tab="edit" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          🪄 Edit & Restorasi
+        </button>
+        <button type="button" data-tab="jasa" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          📸 Jasa Foto & Kreasi
+        </button>
+        <button type="button" data-tab="vip" class="feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          ⭐ Ekspansi & VIP
+        </button>
+      </div>
+
+      <!-- Grid Konten Fitur (Di-render via JS dari data terstruktur / GAS) -->
+      <div id="feature-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <!-- Roadmap Evolusi Ringkas -->
+      <div class="mt-10 bg-white rounded-3xl p-6 border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-brand-600 uppercase">Perkembangan Produk</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">
+              Dari 5 Fitur Awal → Berkembang ke 30+ Fitur
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Fitur terus dikembangkan secara bertahap tanpa mengubah skema sekali bayar untuk fitur paket Anda.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 text-xs font-bold">
+            <span class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600">V1: 5 Fitur</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-3 py-2 rounded-xl bg-brand-50 text-brand-700 border border-brand-200">Sekarang: 30+ Fitur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRICING & KEJELASAN PAKET (PRO VS VIP) -->
+  <section id="paket" class="py-12 sm:py-16 px-4 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-2">
+          Penawaran Spesial Sekali Bayar
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">
+          Mulai Buat Visual Profesional Hari Ini
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+          Investasi satu kali setara harga 1x ngopi, bisa dipakai berulang untuk kebutuhan konten bisnis maupun personal.
+        </p>
+      </div>
+
+      <div class="max-w-lg mx-auto bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400 relative">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wide px-4 py-1 rounded-full shadow">
+          Paling Banyak Dipilih
+        </div>
+
+        <div class="text-center border-b border-slate-100 pb-6 mb-6">
+          <h3 class="text-xl font-extrabold text-slate-900">Sulap Foto Pro</h3>
+          <p class="text-xs text-slate-500 mt-1">Akses Utama + Pembaruan Fitur Paket Pro</p>
+
+          <div class="mt-4 flex items-baseline justify-center gap-2">
+            <span class="text-sm text-slate-400 line-through">Rp299.000</span>
+            <span class="text-4xl sm:text-5xl font-extrabold text-brand-600 js-price-text">Rp97.000</span>
+          </div>
+          <p class="text-xs font-semibold text-emerald-600 mt-1.5">
+            Sekali Bayar • Tanpa Biaya Bulanan
+          </p>
+        </div>
+
+        <ul class="space-y-3 text-sm text-slate-700 mb-7">
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-500 font-bold">✓</span>
+            <span><strong>Akses Fitur Inti & Update Pro:</strong> Photoshoot produk, model AI, fashion, banner, carousel, edit area, restorasi foto, interior/eksterior, mockup, face swap, retouch, & hapus BG.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-500 font-bold">✓</span>
+            <span><strong>Tanpa Tagihan Langganan:</strong> Tidak ada potongan otomatis bulanan.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-500 font-bold">✓</span>
+            <span><strong>Panduan Penggunaan Praktis:</strong> Alur siap pakai untuk pemula maupun seller online.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-brand-600 font-bold">ℹ</span>
+            <span class="text-slate-600"><strong>Opsi Upgrade VIP:</strong> Fitur khusus lini VIP (seperti Buat Logo, Maskot, Wisuda, Kolase, Thumbnail) tersedia sebagai opsi <em>upgrade</em> terpisah saat/setelah checkout.</span>
+          </li>
+        </ul>
+
+        <!-- CTA UTAMA KE SCALEV -->
+        <button type="button" id="main-checkout-btn" onclick="handleCheckoutClick('pricing_card')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-base py-4 px-6 rounded-2xl shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2 active:scale-[0.99]">
+          <span>BELI SULAP FOTO PRO SEKARANG</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+
+        <!-- Jaminan Transparan -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 flex items-start gap-2.5">
+          <span class="text-base leading-none">🛡️</span>
+          <p>
+            <strong>Jaminan Bantuan & Panduan:</strong> Tim support siap membantu proses aktivasi dan panduan dasar hingga Anda bisa menghasilkan foto produk pertama Anda. <em>(Kualitas akhir bergantung pada resolusi foto input & instruksi).</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION -->
+  <section id="faq" class="py-12 sm:py-16 px-4 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Pertanyaan yang Sering Diajukan
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5" open>
+          <summary class="flex items-center justify-between font-bold text-slate-900 cursor-pointer list-none text-sm sm:text-base">
+            <span>Apakah benar sekali bayar tanpa biaya bulanan?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Benar. Untuk akses Sulap Foto Pro seharga Rp97.000, Anda cukup membayar satu kali saja tanpa tagihan langganan rutin tiap bulan.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <summary class="flex items-center justify-between font-bold text-slate-900 cursor-pointer list-none text-sm sm:text-base">
+            <span>Apakah bisa digunakan lewat HP saja?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Bisa. Sulap Foto berbasis web sehingga dapat diakses melalui browser HP (Android/iPhone) maupun laptop tanpa perlu instal aplikasi berat.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <summary class="flex items-center justify-between font-bold text-slate-900 cursor-pointer list-none text-sm sm:text-base">
+            <span>Apa bedanya versi Pro dan Upgrade VIP?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Versi Pro (Rp97.000) sudah mencakup fitur inti fotografi produk, model, fashion, banner, restorasi, desain ruang, hingga fitur Pro terbaru (Mockup, Face Swap, Retouch, Hapus BG). Sedangkan lini VIP adalah paket ekspansi tambahan untuk kebutuhan spesifik seperti Logo, Maskot, Foto Wisuda, dan Thumbnail.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <summary class="flex items-center justify-between font-bold text-slate-900 cursor-pointer list-none text-sm sm:text-base">
+            <span>Bagaimana cara mendapatkan akses setelah pembayaran?</span>
+            <span class="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Setelah menyelesaikan pembayaran di halaman checkout, link akses dan panduan penggunaan akan langsung dikirimkan secara otomatis ke email / WhatsApp yang Anda daftarkan.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-8 px-4 text-center text-xs border-t border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <p class="font-bold text-slate-200 text-sm">Sulap Foto</p>
+      <p>Solusi Visual AI Praktis untuk UMKM, Kreator, dan Jasa Fotografi.</p>
+      <p class="text-slate-500 pt-2">&copy; 2026 Sulap Foto. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM CTA KHUSUS MOBILE -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] text-slate-500 font-medium">Sekali Bayar (Pro)</p>
+        <p class="text-base font-extrabold text-slate-900 js-price-text">Rp97.000</p>
+      </div>
+      <button type="button" onclick="handleCheckoutClick('sticky_mobile')" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md active:scale-[0.98] transition">
+        Ambil Akses Sekarang →
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPT INTERAKTIVITAS & KONEKSI KE GOOGLE APPS SCRIPT
+       ========================================================= -->
+  <script>
+    // 1. DATA KATALOG FITUR DEFAULT (Bisa di-override otomatis jika GAS endpoint diisi)
+    const DEFAULT_FEATURES = {
+      jualan: [
+        { title: "Photoshoot Produk", badge: "Inti", desc: "Ubah foto produk mentah menjadi berbagai skenario studio profesional secara instan." },
+        { title: "Buat Foto Model AI", badge: "Inti", desc: "Ciptakan model sesuai karakter brand tanpa perlu biaya casting dan sewa talent." },
+        { title: "Foto Fashion & Kamar Pas", badge: "Populer", desc: "Tampilkan pakaian pada model (dengan/tanpa wajah) atau simulasi try-on baju." },
+        { title: "Bikin Banner Iklan", badge: "Inti", desc: "Olah foto produk menjadi materi banner promosi yang rapi dan siap tayang." },
+        { title: "Buat Konten Carousel", badge: "Update", desc: "Susun slide carousel edukasi maupun promosi produk tanpa repot desain dari nol." },
+        { title: "Buat Mockup & POV Tangan", badge: "Pro", desc: "Tempatkan produk pada kemasan realistis atau sudut pandang genggaman tangan." }
+      ],
+      edit: [
+        { title: "Edit Area Spesifik", badge: "Inti", desc: "Tandai bagian tertentu pada foto lalu tulis instruksi perubahan yang diinginkan." },
+        { title: "Perbaiki Foto Lawas", badge: "Update", desc: "Pulihkan foto jadul, buram, atau rusak agar tampak lebih bersih dan tajam." },
+        { title: "Gabungkan 2–5 Foto", badge: "Inti", desc: "Satukan beberapa gambar referensi menjadi satu komposisi visual baru." },
+        { title: "Ubah Angle Kamera", badge: "Update", desc: "Atur ulang sudut pengambilan gambar model/objek dari berbagai perspektif." },
+        { title: "Hapus BG & Retouch", badge: "Pro", desc: "Bersihkan latar belakang secara instan dan haluskan detail pencahayaan." },
+        { title: "Perluas Foto (Outpaint)", badge: "Pro", desc: "Perlebar rasio bingkai foto tanpa memotong bagian penting objek utama." }
+      ],
+      jasa: [
+        { title: "Wedding & Prewedding", badge: "Update", desc: "Buat konsep foto prewedding elegan bernuansa studio maupun outdoor." },
+        { title: "Baby Born, Kids & Maternity", badge: "Update", desc: "Hasilkan foto momen keluarga dan kehamilan yang hangat dan estetik." },
+        { title: "Foto Umrah/Haji & Pas Foto", badge: "Update", desc: "Siapkan foto bertema ibadah maupun pas foto formal berbagai warna latar." },
+        { title: "Desain Interior & Eksterior", badge: "Update", desc: "Visualisasikan ulang tata ruang dan tampilan bangunan dari foto sederhana." },
+        { title: "Auto Rapi Ruangan", badge: "Update", desc: "Rapikan foto ruangan yang berantakan menjadi bersih dalam sekali klik." },
+        { title: "Sketsa Gambar & Karikatur", badge: "Update", desc: "Ubah coretan kertas menjadi ilustrasi matang, karakter 3D, atau stiker lucu." }
+      ],
+      vip: [
+        { title: "Buat Logo & Maskot", badge: "VIP", desc: "Rancang identitas visual dan karakter maskot unik untuk kebutuhan branding." },
+        { title: "Foto Wisuda & Kolase", badge: "VIP", desc: "Sediakan tema kelulusan dan susunan kolase foto siap cetak." },
+        { title: "Thumbnail Konten", badge: "VIP", desc: "Buat gambar sampul menarik untuk kebutuhan video dan media sosial." },
+        { title: "Size Objek & Hapus Objek", badge: "VIP", desc: "Sesuaikan skala elemen atau hilangkan gangguan pada foto dengan presisi." },
+        { title: "Watermark & Filter Usia", badge: "VIP", desc: "Tambahkan proteksi watermark merek serta eksplorasi efek perubahan usia." },
+        { title: "Update Berkelanjutan VIP", badge: "VIP", desc: "Mendapatkan tambahan fitur baru yang dirilis khusus pada jalur VIP." }
+      ]
+    };
+
+    // 2. DATA PRESET BEFORE-AFTER SLIDER
+    const BA_PRESETS = {
+      produk: {
+        beforeTitle: "Foto Produk di Meja Seadanya",
+        beforeDesc: "Pencahayaan kurang merata dan latar belakang mengganggu fokus.",
+        afterTitle: "Photoshoot Studio Komersial",
+        afterDesc: "Komposisi pencahayaan, bayangan, dan latar estetik siap untuk katalog.",
+        afterBg: "from-indigo-600 via-brand-700 to-slate-900"
+      },
+      restorasi: {
+        beforeTitle: "Foto Lawas Pudar & Berbintik",
+        beforeDesc: "Detail wajah kabur dan warna memudar termakan usia.",
+        afterTitle: "Restorasi Tajam & Bersih",
+        afterDesc: "Tekstur diperjelas dan pencahayaan direkonstruksi lebih modern.",
+        afterBg: "from-emerald-600 via-teal-700 to-slate-900"
+      },
+      ruangan: {
+        beforeTitle: "Ruangan Kosong / Berantakan",
+        beforeDesc: "Sulit membayangkan penataan furnitur atau terlihat kurang rapi.",
+        afterTitle: "Auto Rapi & Visual Interior",
+        afterDesc: "Penataan furnitur modern dan pencahayaan ruangan lebih nyaman dipandang.",
+        afterBg: "from-amber-600 via-orange-700 to-slate-900"
+      }
+    };
+
+    let currentFeatures = DEFAULT_FEATURES;
+
+    // 3. RENDER KARTU FITUR BERDASARKAN TAB
+    function renderFeatures(categoryKey) {
+      const grid = document.getElementById("feature-grid");
+      if (!grid) return;
+
+      const items = currentFeatures[categoryKey] || [];
+      grid.innerHTML = items.map(item => {
+        const badgeStyle = item.badge === "VIP"
+          ? "bg-amber-100 text-amber-800 border-amber-200"
+          : item.badge === "Pro"
+            ? "bg-indigo-100 text-indigo-800 border-indigo-200"
+            : "bg-slate-100 text-slate-700 border-slate-200";
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
+                <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                  ${item.badge}
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 4. INISIALISASI TAB FITUR
+    document.querySelectorAll(".feature-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".feature-tab-btn").forEach(b => {
+          b.className = "feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition";
+        });
+        btn.className = "feature-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition";
+        renderFeatures(btn.dataset.tab);
+      });
+    });
+
+    // 5. INISIALISASI BEFORE-AFTER SLIDER
+    (function initBeforeAfterSlider() {
+      const slider = document.getElementById("ba-slider");
+      const beforeLayer = document.getElementById("ba-before-layer");
+      const divider = document.getElementById("ba-divider");
+      const handle = document.getElementById("ba-handle");
+      if (!slider || !beforeLayer) return;
+
+      let isDragging = false;
+
+      function updatePosition(clientX) {
+        const rect = slider.getBoundingClientRect();
+        let offsetX = clientX - rect.left;
+        offsetX = Math.max(0, Math.min(offsetX, rect.width));
+        const percent = (offsetX / rect.width) * 100;
+
+        beforeLayer.style.width = `${percent}%`;
+        divider.style.left = `${percent}%`;
+        handle.style.left = `${percent}%`;
+      }
+
+      slider.addEventListener("mousedown", (e) => { isDragging = true; updatePosition(e.clientX); });
+      window.addEventListener("mouseup", () => { isDragging = false; });
+      window.addEventListener("mousemove", (e) => { if (isDragging) updatePosition(e.clientX); });
+
+      slider.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        if (e.touches[0]) updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener("touchend", () => { isDragging = false; });
+      slider.addEventListener("touchmove", (e) => {
+        if (isDragging && e.touches[0]) updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      // Preset switcher
+      document.querySelectorAll(".ba-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ba-preset-btn").forEach(b => {
+            b.className = "ba-preset-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          });
+          btn.className = "ba-preset-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition";
+
+          const data = BA_PRESETS[btn.dataset.preset];
+          if (!data) return;
+
+          document.getElementById("ba-before-title").textContent = data.beforeTitle;
+          document.getElementById("ba-before-desc").textContent = data.beforeDesc;
+          document.getElementById("ba-after-title").textContent = data.afterTitle;
+          document.getElementById("ba-after-desc").textContent = data.afterDesc;
+
+          const afterLayer = document.getElementById("ba-after-layer");
+          afterLayer.className = `w-full h-full flex flex-col justify-between p-5 sm:p-7 bg-gradient-to-br ${data.afterBg} text-white`;
+        });
+      });
+    })();
+
+    // 6. KONEKSI OPSIONAL KE GOOGLE APPS SCRIPT (GET CONFIG & LOG CTA CLICK)
+    async function syncConfigFromGAS() {
+      if (!APP_CONFIG.gasEndpoint) return;
+      try {
+        const res = await fetch(`${APP_CONFIG.gasEndpoint}?action=config`, { method: "GET" });
+        const json = await res.json();
+        if (json && json.status === "ok" && json.data) {
+          if (json.data.checkoutUrl) APP_CONFIG.checkoutUrl = json.data.checkoutUrl;
+          if (json.data.priceLabel) {
+            APP_CONFIG.priceLabel = json.data.priceLabel;
+            document.querySelectorAll(".js-price-text").forEach(el => el.textContent = json.data.priceLabel);
+          }
+          if (json.data.features) {
+            currentFeatures = json.data.features;
+            renderFeatures("jualan");
+          }
+        }
+      } catch (err) {
+        // Fallback diam-diam ke DEFAULT_FEATURES jika GAS sedang offline/limit
+        console.warn("Menggunakan konfigurasi lokal default:", err);
+      }
+    }
+
+    function handleCheckoutClick(sourcePosition) {
+      // Kirim log interaksi ringan ke GAS (non-blocking) jika endpoint dikonfigurasi
+      if (APP_CONFIG.gasEndpoint) {
+        try {
+          const payload = JSON.stringify({
+            event: "cta_click",
+            source: sourcePosition,
+            product: APP_CONFIG.productName,
+            userAgent: navigator.userAgent
+          });
+          navigator.sendBeacon(APP_CONFIG.gasEndpoint, payload);
+        } catch (e) {
+          // Abaikan error logging agar redirect checkout tetap instan
+        }
+      }
+      // Arahkan langsung ke halaman checkout Scalev
+      window.location.href = APP_CONFIG.checkoutUrl;
+    }
+
+    // Render awal saat halaman siap
+    renderFeatures("jualan");
+    syncConfigFromGAS();
+  </script>
+</body>
+</html>
